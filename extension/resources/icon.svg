@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" rx="16" fill="#2C5AA0"/>
+
+  <!-- Code symbol </> -->
+  <g transform="translate(64, 64)">
+    <!-- Left bracket < -->
+    <path d="M -30 -20 L -40 0 L -30 20"
+          stroke="#FFFFFF"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+
+    <!-- Right bracket > -->
+    <path d="M 30 -20 L 40 0 L 30 20"
+          stroke="#FFFFFF"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+
+    <!-- Slash / -->
+    <line x1="-10" y1="25" x2="10" y2="-25"
+          stroke="#4CAF50"
+          stroke-width="8"
+          stroke-linecap="round"/>
+  </g>
+
+  <!-- AI sparkle -->
+  <circle cx="100" cy="28" r="6" fill="#FFD700"/>
+  <circle cx="106" cy="22" r="3" fill="#FFD700"/>
+  <circle cx="94" cy="22" r="3" fill="#FFD700"/>
+</svg>

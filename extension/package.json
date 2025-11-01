@@ -1,0 +1,169 @@
+{
+  "name": "scripter-ai",
+  "displayName": "Scripter AI - Script Generator",
+  "description": "AI-powered script generator using Wall-Bounce multi-LLM analysis. Generate Bash, Python, JavaScript, and TypeScript scripts from natural language descriptions.",
+  "version": "1.0.0",
+  "publisher": "techsapo",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techsapo/scripter"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "script",
+    "generator",
+    "ai",
+    "llm",
+    "wall-bounce",
+    "bash",
+    "python",
+    "automation"
+  ],
+  "activationEvents": [
+    "onCommand:scripter.generate",
+    "onCommand:scripter.generateBash",
+    "onCommand:scripter.generatePython",
+    "onCommand:scripter.generateJavaScript",
+    "onCommand:scripter.generateTypeScript",
+    "onCommand:scripter.configure"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scripter.generate",
+        "title": "Scripter: Generate Script",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "scripter.generateBash",
+        "title": "Scripter: Generate Bash Script",
+        "icon": "$(terminal-bash)"
+      },
+      {
+        "command": "scripter.generatePython",
+        "title": "Scripter: Generate Python Script",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "scripter.generateJavaScript",
+        "title": "Scripter: Generate JavaScript Script",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "scripter.generateTypeScript",
+        "title": "Scripter: Generate TypeScript Script",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "scripter.configure",
+        "title": "Scripter: Configure API Settings",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "scripter.generate",
+          "group": "scripter@1",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "scripter.generate"
+        },
+        {
+          "command": "scripter.generateBash"
+        },
+        {
+          "command": "scripter.generatePython"
+        },
+        {
+          "command": "scripter.generateJavaScript"
+        },
+        {
+          "command": "scripter.generateTypeScript"
+        },
+        {
+          "command": "scripter.configure"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Scripter AI",
+      "properties": {
+        "scripter.apiEndpoint": {
+          "type": "string",
+          "default": "https://techsapo.com/api/v1/wall-bounce",
+          "description": "Wall-Bounce API endpoint URL"
+        },
+        "scripter.apiUsername": {
+          "type": "string",
+          "default": "",
+          "description": "API authentication username"
+        },
+        "scripter.apiPassword": {
+          "type": "string",
+          "default": "",
+          "description": "API authentication password (stored in VSCode secret storage)"
+        },
+        "scripter.defaultLanguage": {
+          "type": "string",
+          "default": "bash",
+          "enum": [
+            "bash",
+            "python",
+            "javascript",
+            "typescript"
+          ],
+          "description": "Default script language"
+        },
+        "scripter.makeExecutable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Make generated scripts executable (bash/python only)"
+        },
+        "scripter.addShebang": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add shebang line to scripts"
+        },
+        "scripter.verboseOutput": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show detailed LLM reasoning in output"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

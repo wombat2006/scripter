@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    // TypeScript & JavaScript
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-vscode.vscode-typescript-next",
+
+    // Node.js Development
+    "christian-kohler.npm-intellisense",
+    "christian-kohler.path-intellisense",
+    "eg2.vscode-npm-script",
+
+    // Git
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+
+    // Shell Script
+    "timonwong.shellcheck",
+    "foxundermoon.shell-format",
+
+    // Python
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+
+    // Markdown
+    "yzhang.markdown-all-in-one",
+    "davidanson.vscode-markdownlint",
+
+    // Utilities
+    "gruntfuggly.todo-tree",
+    "wayou.vscode-todo-highlight",
+    "aaron-bond.better-comments",
+    "oderwat.indent-rainbow",
+    "usernamehw.errorlens",
+
+    // Code Quality
+    "shardulm94.trailing-spaces",
+    "EditorConfig.EditorConfig",
+
+    // REST API Testing
+    "humao.rest-client",
+
+    // File Icons
+    "vscode-icons-team.vscode-icons"
+  ],
+  "unwantedRecommendations": []
+}

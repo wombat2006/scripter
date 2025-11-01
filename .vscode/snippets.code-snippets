@@ -1,0 +1,116 @@
+{
+  "Wall-Bounce Script Generation": {
+    "prefix": "gen-script",
+    "body": [
+      "import { ScriptGenerator } from './src/index';",
+      "",
+      "const generator = new ScriptGenerator({",
+      "  verbose: true,",
+      "  apiEndpoint: 'https://techsapo.com/api/v1/wall-bounce',",
+      "  auth: {",
+      "    username: '${1:username}',",
+      "    password: '${2:password}',",
+      "  },",
+      "});",
+      "",
+      "const result = await generator.generate({",
+      "  language: '${3|bash,python,javascript,typescript|}',",
+      "  description: '${4:description}',",
+      "  complexity: '${5|simple,moderate,complex|}',",
+      "});",
+      "",
+      "console.log(result.script);"
+    ],
+    "description": "Generate script using Wall-Bounce"
+  },
+  "TypeScript Function with JSDoc": {
+    "prefix": "tsfunc",
+    "body": [
+      "/**",
+      " * ${1:Description}",
+      " * @param {${2:type}} ${3:param} - ${4:param description}",
+      " * @returns {${5:type}} ${6:return description}",
+      " */",
+      "${7|async |}function ${8:functionName}(${3:param}: ${2:type}): ${9|Promise<${5:type}>,${5:type}|} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "TypeScript function with JSDoc"
+  },
+  "Wall-Bounce API Request": {
+    "prefix": "wb-request",
+    "body": [
+      "const request: WallBounceRequest = {",
+      "  query: '${1:query}',",
+      "  mode: '${2|parallel,sequential|}',",
+      "  depth: ${3:3},",
+      "  includeThinking: ${4|true,false|},",
+      "};"
+    ],
+    "description": "Wall-Bounce API request object"
+  },
+  "Script Requirements": {
+    "prefix": "script-req",
+    "body": [
+      "const requirements: ScriptRequirements = {",
+      "  description: '${1:description}',",
+      "  language: '${2|bash,python,javascript,typescript|}',",
+      "  complexity: '${3|simple,moderate,complex|}',",
+      "  context: '${4:context}',",
+      "  examples: {",
+      "    input: '${5:input example}',",
+      "    output: '${6:output example}',",
+      "  },",
+      "};"
+    ],
+    "description": "Script requirements object"
+  },
+  "Try-Catch with Logger": {
+    "prefix": "trycatch",
+    "body": [
+      "try {",
+      "  ${1}",
+      "} catch (error) {",
+      "  console.error('${2:Error message}:', error instanceof Error ? error.message : error);",
+      "  ${3:throw error;}",
+      "}"
+    ],
+    "description": "Try-catch block with error logging"
+  },
+  "Commander CLI Command": {
+    "prefix": "cmd-command",
+    "body": [
+      "program",
+      "  .command('${1:command}')",
+      "  .alias('${2:alias}')",
+      "  .description('${3:description}')",
+      "  .option('-${4:s}, --${5:option} <${6:type}>', '${7:option description}')",
+      "  .action(async (options) => {",
+      "    try {",
+      "      ${0}",
+      "    } catch (error) {",
+      "      console.error(chalk.red('\\n❌ Error:'), error instanceof Error ? error.message : error);",
+      "      process.exit(1);",
+      "    }",
+      "  });"
+    ],
+    "description": "Commander.js command definition"
+  },
+  "Inquirer Prompt": {
+    "prefix": "inquirer",
+    "body": [
+      "const answers = await inquirer.prompt([",
+      "  {",
+      "    type: '${1|input,list,checkbox,confirm,password|}',",
+      "    name: '${2:name}',",
+      "    message: '${3:message}',",
+      "    ${4:choices: [${5}],}",
+      "    validate: (input: string) => {",
+      "      ${6:return input.trim().length > 0 || 'Required';}",
+      "    },",
+      "  },",
+      "]);"
+    ],
+    "description": "Inquirer.js prompt"
+  }
+}

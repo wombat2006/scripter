@@ -1,0 +1,144 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🔨 Build",
+      "type": "npm",
+      "script": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "🔄 Build Watch",
+      "type": "shell",
+      "command": "npm run build -- --watch",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": ["$tsc-watch"],
+      "isBackground": true
+    },
+    {
+      "label": "🚀 Run Dev",
+      "type": "npm",
+      "script": "dev",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🧪 Run Tests",
+      "type": "npm",
+      "script": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔍 Lint",
+      "type": "npm",
+      "script": "lint",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": ["$eslint-stylish"]
+    },
+    {
+      "label": "🧹 Clean",
+      "type": "shell",
+      "command": "rm -rf dist node_modules package-lock.json",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📦 Install Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🏥 Health Check",
+      "type": "shell",
+      "command": "./dist/cli.js health",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": [],
+      "dependsOn": ["🔨 Build"]
+    },
+    {
+      "label": "🎯 Generate Bash Example",
+      "type": "shell",
+      "command": "./dist/cli.js generate --language bash --description 'System monitoring script' --output examples/monitor.sh --executable --verbose",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": [],
+      "dependsOn": ["🔨 Build"]
+    },
+    {
+      "label": "🐍 Generate Python Example",
+      "type": "shell",
+      "command": "./dist/cli.js generate --language python --description 'CSV to JSON converter' --output examples/csv-to-json.py --executable --verbose",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": [],
+      "dependsOn": ["🔨 Build"]
+    },
+    {
+      "label": "🔧 Full Rebuild",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "🧹 Clean",
+        "📦 Install Dependencies",
+        "🔨 Build"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
